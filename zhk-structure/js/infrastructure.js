@@ -1,4 +1,4 @@
-/* Keep the first two infrastructure paragraphs visible; disclose the rest. */
+/* Keep the first infrastructure paragraph visible; disclose the rest. */
 (()=>{
   'use strict';
   const section=document.querySelector('#territory');
@@ -26,9 +26,9 @@
     paragraphs.filter(p=>!p.textContent.trim()).forEach(p=>p.remove());
     const filled=paragraphs.filter(p=>p.textContent.trim());
     more=document.createElement('div');more.className='infrastructure-more';more.id='project-infrastructure-more';
-    const hasMore=filled.length>2;
+    const hasMore=filled.length>1;
     if(hasMore){
-      const nodes=Array.from(text.childNodes),start=nodes.indexOf(filled[2]);
+      const nodes=Array.from(text.childNodes),start=nodes.indexOf(filled[1]);
       more.append(...nodes.slice(start));
     }else expanded=false;
     more.hidden=!hasMore||!expanded;text.append(more);
