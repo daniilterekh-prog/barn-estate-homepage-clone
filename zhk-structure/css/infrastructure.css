@@ -12,5 +12,12 @@
 @media(max-width:540px){#territory .infrastructure-text p+p{margin-top:16px}}
 #territory .infrastructure-more{margin-top:24px}
 #territory .infrastructure-toggle{margin-top:16px;scroll-margin-block:110px 90px}
-@media(max-width:767px){#territory .infrastructure-layout{grid-template-columns:1fr;gap:28px}#territory .infrastructure-body{padding-block-end:0}}
+@media(max-width:767px){
+  #territory .infrastructure-layout:not(.infrastructure-layout--text-only){grid-template-columns:minmax(0,1fr);gap:0;align-items:start;padding-block-end:var(--content-gap)}
+  #territory .infrastructure-layout:not(.infrastructure-layout--text-only) .infrastructure-body{display:contents}
+  #territory .infrastructure-layout:not(.infrastructure-layout--text-only) .section-heading{order:1;margin-bottom:20px}
+  #territory .infrastructure-image{order:2;margin-block-end:24px;align-self:start}
+  #territory .infrastructure-text{order:3}
+  #territory .infrastructure-toggle{order:4;justify-self:start}
+}
 @media(max-width:540px){#territory .infrastructure-more{margin-top:16px}}
