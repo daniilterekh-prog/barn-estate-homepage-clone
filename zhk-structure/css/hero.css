@@ -86,7 +86,16 @@ section.project-hero{
 .project-hero .hero-controls button:hover:not(:disabled){border-color:white;background:#ffffff1c}
 .project-hero .hero-controls button:disabled{opacity:.34;cursor:default}
 .project-hero .hero-copy{touch-action:pan-y pinch-zoom}
-.project-hero .project-hero__details h1{margin-block:0 var(--copy-gap);max-width:840px;text-wrap:balance}
+/* Shared first-screen type from sobstvenniki-uzel/hero.css. */
+.project-hero__details{max-width:925px}
+.project-hero h1{
+  margin:0;color:#fff;font-size:clamp(38px,4vw,58px);font-weight:300;
+  line-height:1.05;letter-spacing:-.045em;text-transform:none;max-width:none;
+}
+.project-hero__summary{margin-top:16px}
+@media(min-width:1441px){.project-hero__summary{margin-top:20px}}
+@media(max-width:1024px){.project-hero__summary{margin-top:14px}}
+@media(max-width:540px){.project-hero h1{font-size:32px}}
 #project.project-hero{height:auto;display:grid;grid-template-columns:minmax(0,1fr)}
 #project .project-hero__inner{height:auto}
 #project .hero-copy{align-self:stretch}
