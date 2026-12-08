@@ -29,3 +29,14 @@
 
 /* Keep the native dialog accessible without displaying gallery captions. */
 #image-dialog.pg-viewer #image-caption{display:none}
+
+#image-dialog.pg-viewer{box-sizing:border-box;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:52px 18px 12px;background:#161616;color:#fff;border:none}
+#image-dialog.pg-viewer #image-large{width:100%;height:calc(100dvh - 154px);max-height:none;object-fit:contain}
+#image-dialog.pg-viewer .dialog-close{color:#fff;background:#161616;top:6px;right:12px}
+#image-dialog.pg-viewer .pg-nav-button{color:white;border-color:#ffffff90;background:transparent}
+#image-dialog.pg-viewer .pg-nav-button:focus-visible{outline-color:white}
+#apartments .formats-cover>img{object-fit:contain;object-position:center;background:white;padding:18px 14px 86px}
+#apartments .formats-cover:after{background:none}
+#apartments .formats-cover figcaption{bottom:12px;text-align:center}
+#apartments .formats-cover .formats-plan-link{color:var(--brand)}
+#developer .developer-copy .lead{max-width:720px}

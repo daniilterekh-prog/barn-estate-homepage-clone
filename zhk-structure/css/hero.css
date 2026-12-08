@@ -81,3 +81,32 @@ section.project-hero{
   .project-hero .actions{margin-top:28px;gap:10px}
   .project-hero .image-caption{bottom:12px}
 }
+
+/* BARN Estate ЖК — production gallery controls and CTA order. */
+.project-hero .hero-photos{position:absolute;inset:0;z-index:-2;overflow:hidden;background:#252321}
+.project-hero .hero-photos .hero-image{z-index:0;opacity:1;transition:opacity .32s ease}
+.project-hero .hero-photos .hero-image[aria-hidden=true]{opacity:0}
+.project-hero .hero-controls{display:flex;align-items:center;gap:16px;color:white}
+.project-hero .hero-controls button{display:grid;place-items:center;background:transparent;color:inherit;width:66px;height:66px;border:1px solid #ffffff80;border-radius:50%;padding:0;cursor:pointer}
+.project-hero .hero-controls [data-full]{margin-right:auto}
+.hero-controls svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.1}
+.hero-controls [data-full] svg{width:20px}
+.project-hero .hero-controls button:hover:not(:disabled){border-color:white;background:#ffffff1c}
+.project-hero .hero-controls button:disabled{opacity:.34;cursor:default}
+.project-hero .hero-copy{touch-action:pan-y pinch-zoom}
+.project-hero .actions>a.button{font-size:20px}
+.project-hero .project-hero__details h1{margin-block:30px 40px;max-width:850px}
+#project.project-hero{height:auto;display:grid;grid-template-columns:minmax(0,1fr)}
+#project .project-hero__inner{height:auto}
+#project .hero-copy{align-self:stretch}
+#project .hero-controls[hidden]{display:none}
+@media(max-width:767px){
+  .project-hero .hero-controls button{width:46px;height:46px}
+  .project-hero .project-hero__details h1{margin-block:24px 30px}
+  #project .project-hero__inner{padding-top:96px}
+}
+@media(max-width:359px){
+  .project-hero .project-hero__details h1{font-size:34px;margin:18px 0}
+  #project .project-hero__inner{padding-bottom:44px}
+}
+@media(prefers-reduced-motion:reduce){.project-hero .hero-photos .hero-image{transition:none}}
