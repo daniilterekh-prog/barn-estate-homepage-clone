@@ -19,6 +19,6 @@
   .mobile-cards:not(.is-initialized) .splide__list{overflow-x:auto;gap:16px;scroll-snap-type:x mandatory}
   .mobile-cards:not(.is-initialized) .splide__slide{width:100%;scroll-snap-align:start}
   .mobile-cards.is-initialized .mobile-cards__nav{display:flex;justify-content:flex-end;gap:20px;margin-top:24px}
-  .mobile-cards__nav .pg-nav-button svg{width:20px;height:24px}
+
   .mobile-cards .splide__slide:focus-visible{outline-offset:-4px}
 }
