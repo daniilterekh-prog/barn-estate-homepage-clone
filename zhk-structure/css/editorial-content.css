@@ -2,18 +2,15 @@
 .zhk-editorial-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:start}
 .zhk-editorial-grid figure{margin:0;min-width:0}
 .zhk-editorial-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.zhk-editorial-copy,.zhk-benefit-grid article{min-width:0}
-.zhk-editorial-copy p:not(.eyebrow),.zhk-benefit-grid p{color:var(--copy);font-size:var(--lead);font-weight:300;line-height:var(--lead-line);overflow-wrap:anywhere}
+.zhk-editorial-copy{min-width:0}
+.zhk-editorial-copy p:not(.eyebrow){color:var(--copy);font-size:var(--lead);font-weight:300;line-height:var(--lead-line);overflow-wrap:anywhere}
 .zhk-editorial-copy p:not(.eyebrow)+p:not(.eyebrow){margin-top:var(--copy-gap,24px)}
-.zhk-benefit-grid h3{font-weight:300;font-size:28px;line-height:1.2;margin:0 0 var(--copy-gap)}
-.zhk-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px)}
-.zhk-benefit-grid article{border-top:1px solid var(--line);padding:32px 0}
 .zhk-transport-metric{display:flex;flex-direction:column;gap:8px;border-bottom:1px solid var(--line);padding:var(--copy-gap) 0;margin-bottom:var(--copy-gap)}
 .zhk-transport-metric strong{color:var(--ink);font-weight:300;font-size:28px;line-height:1.2}
 .zhk-transport-metric span{font-size:var(--lead);font-weight:300;line-height:var(--lead-line);color:var(--copy)}
-@media(max-width:1024px){.zhk-benefit-grid h3,.zhk-transport-metric strong{font-size:24px}.zhk-benefit-grid article{padding:24px 0}}
-@media(max-width:767px){.zhk-editorial-grid,.zhk-benefit-grid{grid-template-columns:minmax(0,1fr)}.zhk-editorial-grid{gap:28px}.zhk-editorial-grid figure{order:2}.zhk-benefit-grid article{padding:28px 0}}
-@media(max-width:540px){.zhk-editorial-copy p:not(.eyebrow)+p:not(.eyebrow){margin-top:16px}.zhk-benefit-grid article{padding:24px 0}.zhk-transport-metric{margin-bottom:16px}}
+@media(max-width:1024px){.zhk-transport-metric strong{font-size:24px}}
+@media(max-width:767px){.zhk-editorial-grid{grid-template-columns:minmax(0,1fr)}.zhk-editorial-grid{gap:28px}.zhk-editorial-grid figure{order:2}}
+@media(max-width:540px){.zhk-editorial-copy p:not(.eyebrow)+p:not(.eyebrow){margin-top:16px}.zhk-transport-metric{margin-bottom:16px}}
 
 /* Project overview below the floor plans. */
 .zhk-buy{display:grid;grid-template-columns:50% 46%;gap:4%;align-items:start;margin-top:var(--section);color:#000}
