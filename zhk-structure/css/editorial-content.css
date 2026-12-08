@@ -1,7 +1,4 @@
 /* Editorial additions: layout only; typography and color follow locked ЖК UI kit. */
-.zhk-editorial-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:start}
-.zhk-editorial-grid figure{margin:0;min-width:0}
-.zhk-editorial-grid img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .zhk-editorial-copy{min-width:0}
 .zhk-editorial-copy p:not(.eyebrow){color:var(--copy);font-size:var(--lead);font-weight:300;line-height:var(--lead-line);overflow-wrap:anywhere}
 .zhk-editorial-copy p:not(.eyebrow)+p:not(.eyebrow){margin-top:var(--copy-gap,24px)}
@@ -9,7 +6,6 @@
 .zhk-transport-metric strong{color:var(--ink);font-weight:300;font-size:28px;line-height:1.2}
 .zhk-transport-metric span{font-size:var(--lead);font-weight:300;line-height:var(--lead-line);color:var(--copy)}
 @media(max-width:1024px){.zhk-transport-metric strong{font-size:24px}}
-@media(max-width:767px){.zhk-editorial-grid{grid-template-columns:minmax(0,1fr)}.zhk-editorial-grid{gap:28px}.zhk-editorial-grid figure{order:2}}
 @media(max-width:540px){.zhk-editorial-copy p:not(.eyebrow)+p:not(.eyebrow){margin-top:16px}.zhk-transport-metric{margin-bottom:16px}}
 
 /* Project overview below the floor plans. */
@@ -20,15 +16,26 @@
 .zhk-buy__review:hover{background:#f6f6f6;color:#000}
 .zhk-buy__body{font-size:18px;line-height:1.5;font-weight:300}
 .zhk-buy__body p+p{margin-top:1.5em}
-.zhk-buy__toggle{display:block;padding:0 0 2px;margin-top:42px;font-weight:400;line-height:1.3;border-bottom:1px solid;text-transform:lowercase}
+.zhk-buy__toggle,.architecture-toggle{display:block;padding:0 0 2px;margin-top:42px;font-weight:400;line-height:1.3;border-bottom:1px solid;text-transform:lowercase}
 @media(max-width:767px){
   .zhk-buy{grid-template-columns:100%;gap:15px}
   .zhk-buy__heading{text-align:center}
   .zhk-buy__name{font-size:16px;margin-bottom:10px}
   .zhk-buy__review{display:none}
-  .zhk-buy__toggle{margin-top:22px;font-weight:500;text-transform:none;line-height:1.2}
+  .zhk-buy__toggle,.architecture-toggle{margin-top:22px;font-weight:500;text-transform:none;line-height:1.2}
 }
 @media(max-width:540px){
   .zhk-buy{margin-inline:-7px}
   .zhk-buy__body{font-size:12px}
+}
+
+/* Centered architecture copy, after the developer. */
+.editorial-architecture{text-align:center;color:#000}
+.editorial-architecture h2{color:#262626}
+.architecture-copy{max-width:760px;margin:27px auto 0;font-size:18px;font-weight:300;line-height:1.5}
+.architecture-copy p+p{margin-top:1.5em}
+.editorial-architecture .architecture-toggle{margin:29px auto 0}
+@media(max-width:540px){
+  .architecture-copy{margin:15px -7px 0;font-size:12px}
+  .editorial-architecture .architecture-toggle{margin-top:22px}
 }

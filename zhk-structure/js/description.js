@@ -86,3 +86,24 @@
     firstPhoto.click();
   });
 })();
+
+/* The first paragraph stays visible. Without JavaScript both paragraphs are readable. */
+(()=>{
+  const section=document.querySelector('#building-architecture');
+  const more=section?.querySelector('#architecture-more');
+  const toggle=section?.querySelector('.architecture-toggle');
+  if(!more||!toggle)return;
+  function setExpanded(expanded){
+    more.hidden=!expanded;
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.textContent=expanded?'Свернуть':'Читать далее';
+  }
+  setExpanded(false);
+  toggle.hidden=false;
+  toggle.addEventListener('click',()=>{
+    setExpanded(more.hidden);
+    if(more.hidden && toggle.getBoundingClientRect().top<100){
+      section.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  });
+})();
