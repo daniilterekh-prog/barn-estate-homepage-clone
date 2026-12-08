@@ -5,7 +5,7 @@
 .zhk-editorial-copy,.zhk-benefit-grid article{min-width:0}
 .zhk-editorial-copy p:not(.eyebrow),.zhk-benefit-grid p{color:var(--copy);font-size:var(--lead);font-weight:300;line-height:var(--lead-line);overflow-wrap:anywhere}
 .zhk-editorial-copy p:not(.eyebrow)+p:not(.eyebrow){margin-top:var(--copy-gap,24px)}
-.zhk-apartment-intro{margin-bottom:var(--content-gap)}
+.zhk-apartment-intro{margin-top:var(--content-gap)}
 .zhk-apartment-intro h3,.zhk-benefit-grid h3{font-weight:300;font-size:28px;line-height:1.2;margin:0 0 var(--copy-gap)}
 .zhk-apartment-columns,.zhk-benefit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,80px)}
 .zhk-apartment-columns{row-gap:24px}
