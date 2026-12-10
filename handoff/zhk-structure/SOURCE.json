@@ -1,35 +1,39 @@
 {
-  "source_repository": "daniilterekh-prog/barnes-sites",
-  "source_commit": "23f396d0429d2c8effc09d684741ee9d9f27dc77",
-  "source_path": "main-site/pages/residential-complex/structure/preview",
-  "source_html_sha256": "13a496e4cf1e90063d103a29dd6c9580f62b94e8b8e2f09e542ef61f91a7ba3d",
-  "preview_repository": "daniilterekh-prog/barn-estate-homepage-clone",
-  "preview_runtime_identity": "Runtime exported from source_commit in the same publication as this handoff",
-  "transformations": [
-    "HTML relative paths gain ../ for html/ location",
-    "10 homepage news images copied byte-for-byte to assets/news",
-    "CSS and JS copied byte-for-byte, with original load order"
-  ],
+  "source_repository": "daniilterekh-prog/barn-estate-homepage-clone",
+  "source_commit": "3c93dd04a6ff187c60c0caa6e99345969fc394a2",
+  "source_path": "zhk-structure",
+  "source_html_sha256": "7e04268a82f9c4b15351b33730ae52fae730ecce4aaa9f26a301921ce7cd4570",
   "sections": [
     "project",
     "passport",
     "architecture",
     "gallery",
-    "territory",
     "location",
-    "purchase",
+    "nearby-places",
+    "territory",
     "apartments",
+    "purchase",
     "developer",
+    "building-architecture",
     "documents",
     "expert",
-    "faq",
     "similar",
+    "faq",
     "newsletter"
+  ],
+  "transformations": [
+    "relative asset paths adjusted for html/",
+    "news images localized from existing package",
+    "CSS and JS copied from current preview"
   ],
   "not_connected": [
     "Intrum API",
     "live apartment inventory",
     "form transport/CRM"
   ],
-  "external_widget": "Yandex map iframe"
+  "external_resources": [
+    "Yandex map",
+    "developer photos",
+    "Wikimedia Commons photos with attribution"
+  ]
 }

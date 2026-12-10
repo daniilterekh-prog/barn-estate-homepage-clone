@@ -24,15 +24,15 @@
     "kind": "fragment"
   },
   {
-    "file": "06-territory.html",
+    "file": "06-location.html",
     "kind": "fragment"
   },
   {
-    "file": "07-location.html",
+    "file": "07-nearby-places.html",
     "kind": "fragment"
   },
   {
-    "file": "08-purchase.html",
+    "file": "08-territory.html",
     "kind": "fragment"
   },
   {
@@ -40,31 +40,39 @@
     "kind": "fragment"
   },
   {
-    "file": "10-developer.html",
+    "file": "10-purchase.html",
     "kind": "fragment"
   },
   {
-    "file": "11-documents.html",
+    "file": "11-developer.html",
     "kind": "fragment"
   },
   {
-    "file": "12-expert.html",
+    "file": "12-building-architecture.html",
     "kind": "fragment"
   },
   {
-    "file": "13-faq.html",
+    "file": "13-documents.html",
     "kind": "fragment"
   },
   {
-    "file": "14-similar.html",
+    "file": "14-expert.html",
     "kind": "fragment"
   },
   {
-    "file": "15-newsletter.html",
+    "file": "15-similar.html",
     "kind": "fragment"
   },
   {
-    "file": "16-footer-dialogs.html",
+    "file": "16-faq.html",
+    "kind": "fragment"
+  },
+  {
+    "file": "17-newsletter.html",
+    "kind": "fragment"
+  },
+  {
+    "file": "18-footer-dialogs.html",
     "kind": "fragment"
   }
 ]

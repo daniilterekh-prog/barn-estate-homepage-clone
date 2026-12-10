@@ -58,3 +58,56 @@
   dialog.addEventListener('close',()=>{active=-1;nav.hidden=true;dialog.classList.remove('pg-viewer');});
   section.dataset.galleryReady='true';
 })();
+
+/* Hero and gallery use the same ordered photos and native lightbox. */
+(()=>{
+  const root=document.querySelector('#project');
+  const photos=[...root.querySelectorAll('.hero-photos img')];
+  const items=[...document.querySelectorAll('#gallery .pg-photo')];
+  const controls=root.querySelector('.hero-controls');
+  const back=controls.querySelector('[data-back]'),forward=controls.querySelector('[data-forward]');
+  const viewer=document.querySelector('#image-dialog');
+  let index=0,fromHero=false;
+  function select(i){
+    index=Math.min(photos.length-1,Math.max(0,i));
+    photos.forEach((img,n)=>img.setAttribute('aria-hidden',String(n!==index)));
+    back.disabled=index===0;
+    forward.disabled=index===photos.length-1;
+  }
+  document.querySelectorAll('img[data-fallback]').forEach(img=>{
+    function recover(){
+      const fallback=img.dataset.fallback;
+      if(!fallback)return;
+      delete img.dataset.fallback;
+      img.src=fallback;
+      const button=img.closest('.pg-photo')||img.closest('.formats-cover')?.querySelector('[data-image]');
+      if(button)button.dataset.image=fallback;
+    }
+    img.addEventListener('error',recover,{once:true});
+    if(img.complete&&!img.naturalWidth)recover();
+  });
+  if(!photos.length||photos.length!==items.length){controls.hidden=true;return}
+  select(0);
+  back.hidden=forward.hidden=photos.length<2;
+  back.addEventListener('click',()=>select(index-1));
+  forward.addEventListener('click',()=>select(index+1));
+  controls.querySelector('[data-full]').addEventListener('click',()=>{
+    fromHero=true;
+    items[index].click();
+  });
+  viewer.addEventListener('close',()=>{
+    if(!fromHero)return;
+    fromHero=false;
+    const src=viewer.querySelector('img').getAttribute('src');
+    const current=items.findIndex(item=>item.dataset.image===src);
+    if(current>=0)select(current);
+  });
+  let start;
+  root.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+  root.addEventListener('touchend',e=>{
+    if(!start)return;
+    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+    if(Math.abs(dx)>48&&Math.abs(dx)>1.5*Math.abs(dy))select(index+(dx<0?1:-1));
+    start=null;
+  },{passive:true});
+})();

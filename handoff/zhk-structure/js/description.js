@@ -56,3 +56,54 @@
   document.fonts?.ready.then(schedule);
   measure();section.dataset.descriptionReady='true';
 })();
+
+/* Mirror the editorial break in the design, keeping the complete copy without JS. */
+(()=>{
+  const section=document.querySelector('#what-to-buy');
+  if(!section)return;
+  const toggle=section.querySelector('.zhk-buy__toggle');
+  const more=section.querySelectorAll('[data-buy-rest]');
+  const dots=section.querySelector('[data-buy-ellipsis]');
+  function showText(expanded){
+    more.forEach(part=>part.hidden=!expanded);
+    dots.hidden=expanded;
+    toggle.textContent=expanded?'Свернуть':'Читать далее';
+    toggle.setAttribute('aria-expanded',String(expanded));
+  }
+  showText(false);
+  toggle.hidden=false;
+  toggle.addEventListener('click',()=>{
+    const expand=toggle.getAttribute('aria-expanded')==='false';
+    showText(expand);
+    if(!expand && toggle.getBoundingClientRect().top<100){
+      section.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  });
+  const firstPhoto=document.querySelector('#gallery .pg-photo');
+  if(firstPhoto)section.querySelector('.zhk-buy__review').addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();
+    firstPhoto.click();
+  });
+})();
+
+/* The first paragraph stays visible. Without JavaScript both paragraphs are readable. */
+(()=>{
+  const section=document.querySelector('#building-architecture');
+  const more=section?.querySelector('#architecture-more');
+  const toggle=section?.querySelector('.architecture-toggle');
+  if(!more||!toggle)return;
+  function setExpanded(expanded){
+    more.hidden=!expanded;
+    toggle.setAttribute('aria-expanded',String(expanded));
+    toggle.textContent=expanded?'Свернуть':'Читать далее';
+  }
+  setExpanded(false);
+  toggle.hidden=false;
+  toggle.addEventListener('click',()=>{
+    setExpanded(more.hidden);
+    if(more.hidden && toggle.getBoundingClientRect().top<100){
+      section.scrollIntoView({block:'start',behavior:'instant'});
+    }
+  });
+})();
